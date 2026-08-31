@@ -13,17 +13,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://barrimadigital.ca'),
+  metadataBase: new URL('https://northrisewebstudio.ca'),
   title: {
-    default: 'Barrima Digital | Web Design London, Ontario',
-    template: '%s | Barrima Digital',
+    default: 'Northrise Web Studio | Web Design London, Ontario',
+    template: '%s | Northrise Web Studio',
   },
   description: 'Professional websites for businesses ready to look better, reach more customers and grow online.',
   alternates: { canonical: '/', languages: { 'en-CA':'/', 'fr-CA':'/fr' } },
   openGraph: {
     title: 'Websites Built to Get You Found, Trusted and Chosen.',
     description: 'Professional web design for growing businesses in London, Ontario and across Canada.',
-    url: '/', siteName: 'Barrima Digital', locale: 'en_CA', type: 'website', images: [{url:'/og.png',width:1200,height:630,alt:'Barrima Digital — Websites Built to Get You Found, Trusted and Chosen.'}],
+    url: '/', siteName: 'Northrise Web Studio', locale: 'en_CA', type: 'website', images: [{url:'/og.png',width:1200,height:630,alt:'Northrise Web Studio — Websites Built to Get You Found, Trusted and Chosen.'}],
   },
   twitter: { card:'summary_large_image', title:'Websites Built to Get You Found, Trusted and Chosen.', description:'Professional web design for growing businesses in London, Ontario and across Canada.', images:['/og.png'] },
   icons: { icon:'/favicon.svg' },

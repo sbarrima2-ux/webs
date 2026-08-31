@@ -12,9 +12,9 @@ const links = [
 export function SiteHeader() {
   return (
     <header className="site-header">
-      <a className="brand" href="/" aria-label="Barrima Digital home">
-        <span className="brand-mark">B</span>
-        <span>BARRIMA <b>DIGITAL</b></span>
+      <a className="brand" href="/" aria-label="Northrise Web Studio home">
+        <span className="brand-mark">N</span>
+        <span>NORTHRISE <b>WEB STUDIO</b></span>
       </a>
       <nav className="desktop-nav" aria-label="Primary navigation">
         {links.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
@@ -24,7 +24,7 @@ export function SiteHeader() {
         <SheetTrigger render={<Button className="menu-button" variant="ghost" size="icon" aria-label="Open menu" />}><Menu /></SheetTrigger>
         <SheetContent className="mobile-sheet">
           <SheetHeader>
-            <SheetTitle>BARRIMA DIGITAL</SheetTitle>
+            <SheetTitle>NORTHRISE WEB STUDIO</SheetTitle>
             <SheetDescription>Professional websites for growing businesses.</SheetDescription>
           </SheetHeader>
           <nav className="mobile-nav" aria-label="Mobile navigation">

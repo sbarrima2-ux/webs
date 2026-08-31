@@ -1,4 +1,4 @@
 import type { Metadata } from 'next';
 import { ArrowLeft, Globe2 } from 'lucide-react';
-export const metadata:Metadata={title:'Version française',description:'Architecture française du site Barrima Digital.',alternates:{canonical:'/fr',languages:{'en-CA':'/','fr-CA':'/fr'}}};
+export const metadata:Metadata={title:'Version française',description:'Architecture française du site Northrise Web Studio.',alternates:{canonical:'/fr',languages:{'en-CA':'/','fr-CA':'/fr'}}};
 export default function Page(){return <main className="fr-page"><div className="fr-card"><span className="brand-mark">B</span><Globe2/><p className="eyebrow">FRANÇAIS</p><h1>La version française<br/>sera révisée par un professionnel.</h1><p>Le site est déjà structuré pour accueillir un contenu français complet. Nous évitons une traduction automatique mot à mot afin de préserver un message clair, naturel et adapté aux entreprises canadiennes.</p><a className="button" href="/"><ArrowLeft/>View English website</a></div></main>}

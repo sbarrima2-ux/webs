@@ -1,0 +1,40 @@
+'use client';
+
+import { ArrowRight, Menu } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+
+const links = [
+  ['Work', '/#work'], ['Services', '/#services'], ['Pricing', '/#pricing'],
+  ['Process', '/#process'], ['About', '/#about'], ['FAQ', '/#faq'],
+];
+
+export function SiteHeader() {
+  return (
+    <header className="site-header">
+      <a className="brand" href="/" aria-label="Barrima Digital home">
+        <span className="brand-mark">B</span>
+        <span>BARRIMA <b>DIGITAL</b></span>
+      </a>
+      <nav className="desktop-nav" aria-label="Primary navigation">
+        {links.map(([label, href]) => <a key={label} href={href}>{label}</a>)}
+      </nav>
+      <a className="button button-small desktop-cta" href="/contact" data-track="header-cta">Get a Website <ArrowRight size={15} /></a>
+      <Sheet>
+        <SheetTrigger render={<Button className="menu-button" variant="ghost" size="icon" aria-label="Open menu" />}><Menu /></SheetTrigger>
+        <SheetContent className="mobile-sheet">
+          <SheetHeader>
+            <SheetTitle>BARRIMA DIGITAL</SheetTitle>
+            <SheetDescription>Professional websites for growing businesses.</SheetDescription>
+          </SheetHeader>
+          <nav className="mobile-nav" aria-label="Mobile navigation">
+            {links.map(([label, href]) => (
+              <SheetClose nativeButton={false} key={label} render={<a href={href} />}>{label}<ArrowRight size={16} /></SheetClose>
+            ))}
+            <SheetClose nativeButton={false} render={<a className="button" href="/contact" />}>Get My Website <ArrowRight size={16} /></SheetClose>
+          </nav>
+        </SheetContent>
+      </Sheet>
+    </header>
+  );
+}

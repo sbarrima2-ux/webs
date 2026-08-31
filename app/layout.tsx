@@ -1,0 +1,46 @@
+import type { Metadata } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import './globals.css';
+
+const geistSans = Geist({
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
+});
+
+const geistMono = Geist_Mono({
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://barrimadigital.ca'),
+  title: {
+    default: 'Barrima Digital | Web Design London, Ontario',
+    template: '%s | Barrima Digital',
+  },
+  description: 'Professional websites for businesses ready to look better, reach more customers and grow online.',
+  alternates: { canonical: '/', languages: { 'en-CA':'/', 'fr-CA':'/fr' } },
+  openGraph: {
+    title: 'Websites Built to Get You Found, Trusted and Chosen.',
+    description: 'Professional web design for growing businesses in London, Ontario and across Canada.',
+    url: '/', siteName: 'Barrima Digital', locale: 'en_CA', type: 'website', images: [{url:'/og.png',width:1200,height:630,alt:'Barrima Digital — Websites Built to Get You Found, Trusted and Chosen.'}],
+  },
+  twitter: { card:'summary_large_image', title:'Websites Built to Get You Found, Trusted and Chosen.', description:'Professional web design for growing businesses in London, Ontario and across Canada.', images:['/og.png'] },
+  icons: { icon:'/favicon.svg' },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        {children}
+      </body>
+    </html>
+  );
+}

@@ -26,13 +26,22 @@ const problems = [
   ['Social media only','Social media matters, but your website is the digital home you control.',MessageCircle],
 ];
 
-const projects: { industry: IndustryKey; title: string; goal: string; features: string[] }[] = [
-  { industry:'restaurant', title:'Thames Table', goal:'A polished restaurant experience that helps guests explore the menu, see the atmosphere and reserve a table.', features:['Mobile menu','Reservations','Food gallery','Hours & location'] },
-  { industry:'contractor', title:'Forest City Build Co.', goal:'A conversion-focused home services site built to showcase craftsmanship and generate qualified quote requests.', features:['Project gallery','Service pages','Quote form','Service areas'] },
-  { industry:'professional', title:'Middlesex Advisory Group', goal:'A confident professional services website designed to communicate expertise and encourage consultations.', features:['Expertise pages','Team profiles','Resources','Consultation form'] },
-  { industry:'nonprofit', title:'Harbourlight Community Network', goal:'An accessible community website that explains programs, shows impact and makes it easy to volunteer or support the mission.', features:['Program pages','Impact stories','Volunteer form','Donation pathway'] },
-  { industry:'retail', title:'North Market Goods', goal:'A modern retail storefront designed for product discovery, local pickup and a simple path to purchase.', features:['Product catalogue','Collections','Local pickup','Email signup'] },
-  { industry:'beauty', title:'Cedar & Steel Barbers', goal:'A premium booking-led website that presents services, pricing and style work clearly on every device.', features:['Online booking','Service pricing','Style gallery','Team profiles'] },
+const projects: { industry: IndustryKey; title: string; type: string; goal: string; features: string[]; screenshot: string; mobileScreenshot: string; demoPath: string; deployment: string }[] = [
+  { industry:'contractor', title:'Forest City Build Co.', type:'Construction & Home Services, London, Ontario', goal:'A conversion-focused home services demo built to showcase craftsmanship and generate qualified quote requests.', features:['Project gallery','Service pages','Quote form','Service areas'], screenshot:'/portfolio/forest-city-build-desktop.webp', mobileScreenshot:'/portfolio/forest-city-build-mobile.webp', demoPath:'/demo?business=contractor', deployment:'Clean demo route' },
+  { industry:'restaurant', title:'Thames Table', type:'Restaurant, London, Ontario', goal:'A polished restaurant demo that helps guests explore the menu, see the atmosphere and reserve a table.', features:['Mobile menu','Reservations','Food gallery','Hours & location'], screenshot:'/portfolio/thames-table-desktop.webp', mobileScreenshot:'/portfolio/thames-table-mobile.webp', demoPath:'/demo?business=restaurant', deployment:'Clean demo route' },
+  { industry:'professional', title:'Middlesex Advisory Group', type:'Professional Services, London, Ontario', goal:'A confident professional services demo designed to communicate expertise and encourage consultations.', features:['Expertise pages','Team profiles','Resources','Consultation form'], screenshot:'/portfolio/middlesex-advisory-desktop.webp', mobileScreenshot:'/portfolio/middlesex-advisory-mobile.webp', demoPath:'/demo?business=professional', deployment:'Clean demo route' },
+  { industry:'nonprofit', title:'Harbourlight Community Network', type:'Nonprofit & Community Organization', goal:'An accessible community demo that explains programs, shows impact and makes it easy to volunteer or support the mission.', features:['Program pages','Impact stories','Volunteer form','Donation pathway'], screenshot:'/portfolio/harbourlight-community-desktop.webp', mobileScreenshot:'/portfolio/harbourlight-community-mobile.webp', demoPath:'/demo?business=nonprofit', deployment:'Clean demo route' },
+  { industry:'retail', title:'North Market Goods', type:'Retail, London, Ontario', goal:'A modern retail storefront demo designed for product discovery, local pickup and a simple path to purchase.', features:['Product catalogue','Collections','Local pickup','Email signup'], screenshot:'/portfolio/north-market-goods-desktop.webp', mobileScreenshot:'/portfolio/north-market-goods-mobile.webp', demoPath:'/demo?business=retail', deployment:'Clean demo route' },
+  { industry:'beauty', title:'Cedar & Steel Barbers', type:'Beauty & Barbershop, London, Ontario', goal:'A premium booking-led demo that presents services, pricing and style work clearly on every device.', features:['Online booking','Service pricing','Style gallery','Team profiles'], screenshot:'/portfolio/cedar-steel-barbers-desktop.webp', mobileScreenshot:'/portfolio/cedar-steel-barbers-mobile.webp', demoPath:'/demo?business=beauty', deployment:'Clean demo route' },
+];
+
+const featuredProject = projects[0];
+
+const socialLinks = [
+  { label:'Facebook', href:'https://www.facebook.com/profile.php?id=61594007353216', Icon:MessageCircle, status:'Professional profile' },
+  { label:'GitHub', href:'https://github.com/sbarrima2-ux', Icon:Code2, status:'Project source' },
+  { label:'LinkedIn', href:'', Icon:Globe2, status:'Link available on request' },
+  { label:'Instagram', href:'', Icon:Images, status:'Link available on request' },
 ];
 
 const services = [
@@ -224,7 +233,38 @@ export function HomePage() {
 
     <section className="section ba-section"><SectionHead eyebrow="BEFORE → AFTER" title="A Better Website Changes How People See Your Business." copy="Drag the control to compare an outdated contractor website with a clearer, more professional experience."/><BeforeAfter/><div className="center-copy"><p>Great web design isn’t just about making something prettier. It makes your business easier to understand, easier to trust and easier to contact.</p><a className="button" href="/contact?service=redesign">Upgrade My Website <ArrowRight/></a></div></section>
 
-    <section className="section work-section" id="demos"><SectionHead eyebrow="DEMO WEBSITES" title="Realistic Websites. Fictional Businesses. Real Possibilities." copy="Explore finished website concepts for different industries. Every name, business and example below is fictional and created only to demonstrate what I can build."/><div className="portfolio-grid">{projects.map((project,i)=><article className="project-card" key={project.title}><div className="concept-badge">FICTIONAL DEMO</div><div className="project-mockup"><WebsitePreview industry={project.industry} compact/><div className="project-mobile"><WebsitePreview industry={project.industry} compact device="mobile"/></div></div><div className="project-meta"><span>0{i+1} · {industries[project.industry].label}</span><h3>{project.title}</h3><p>{project.goal}</p><div>{project.features.map(f=><small key={f}><Check size={12}/>{f}</small>)}</div><a className="project-demo-link" href={`/demo?business=${project.industry}`} aria-label={`Explore the ${project.title} demo`}>Explore Demo <ArrowRight/></a></div></article>)}</div><div className="demo-section-cta"><p>These concepts contain no real client names, confidential information or client website links.</p><a className="button button-dark" href="/demo">View All Demo Websites <ArrowRight/></a></div></section>
+    <section className="section work-section" id="demos">
+      <SectionHead eyebrow="SELECTED DEMO WEBSITES" title="Real Websites Concepts, Shown With Current Screenshots." copy="These are fictional demo businesses and portfolio concepts built to show what a local business website can look like. No private client names, client links or confidential information are displayed."/>
+      <article className="featured-project">
+        <div className="featured-visual">
+          <div className="laptop-frame">
+            <div className="browser-dots"><span/><span/><span/><small>{featuredProject.deployment}</small></div>
+            <img src={featuredProject.screenshot} alt={`${featuredProject.title} desktop homepage screenshot`} loading="eager" />
+          </div>
+          <div className="phone-frame">
+            <img src={featuredProject.mobileScreenshot} alt={`${featuredProject.title} mobile homepage screenshot`} loading="eager" />
+          </div>
+        </div>
+        <div className="featured-copy">
+          <p className="eyebrow">FEATURED PROJECT</p>
+          <h3>{featuredProject.title}</h3>
+          <span>{featuredProject.type}</span>
+          <p>{featuredProject.goal}</p>
+          <div className="feature-pills">{featuredProject.features.map(f=><small key={f}><Check size={13}/>{f}</small>)}</div>
+          <a className="button" href={featuredProject.demoPath}>View Live Demo <ArrowRight/></a>
+        </div>
+      </article>
+      <div className="portfolio-grid">{projects.map((project,i)=><article className="project-card" key={project.title}>
+        <div className="concept-badge">FICTIONAL DEMO</div>
+        <div className="project-mockup screenshot-mockup">
+          <div className="browser-dots"><span/><span/><span/><small>{project.deployment}</small></div>
+          <img src={project.screenshot} alt={`${project.title} desktop homepage screenshot`} loading={i<2?'eager':'lazy'} />
+          <div className="project-mobile screenshot-phone"><img src={project.mobileScreenshot} alt={`${project.title} mobile homepage screenshot`} loading="lazy" /></div>
+        </div>
+        <div className="project-meta"><span>0{i+1} · {project.type}</span><h3>{project.title}</h3><p>{project.goal}</p><div>{project.features.map(f=><small key={f}><Check size={12}/>{f}</small>)}</div><a className="project-demo-link" href={project.demoPath} aria-label={`View the ${project.title} demo`}>View Demo <ArrowRight/></a></div>
+      </article>)}</div>
+      <div className="demo-section-cta"><p>Every screenshot is from the current demo pages in this portfolio. Demos use clean internal routes and do not expose private client websites.</p><a className="button button-dark" href="/demo">View Demo Websites <ArrowRight/></a></div>
+    </section>
 
     <section className="section industry-section" id="industry-demo"><SectionHead eyebrow="DESIGNED FOR YOUR BUSINESS" title="What Could Your Website Look Like?" copy="Choose your industry and see what we would prioritize."/><IndustryDemo/></section>
 
@@ -256,9 +296,11 @@ export function HomePage() {
 
     <section className="review-section" id="review"><div className="review-copy"><p className="eyebrow">FREE WEBSITE REVIEW</p><h2>Already Have a Website?</h2><h3>Let’s see where it could be stronger.</h3><p>This is not a fake automated score. Northrise Web Studio will review your website’s design, mobile experience, navigation, calls to action, trust signals, basic SEO, speed, content clarity and conversion opportunities.</p><div className="review-points">{['Design','Mobile','Navigation','Trust','Basic SEO','Speed'].map(x=><span key={x}><Check/>{x}</span>)}</div></div><ReviewForm/></section>
 
-    <section className="section about-section" id="about"><div className="about-portrait" aria-label="Salah, web designer and developer in London, Ontario"><span>SB</span><div><small>BASED IN</small><strong>London, Ontario</strong></div><div><small>FOCUS</small><strong>Design · Development · Digital solutions</strong></div></div><div><p className="eyebrow">DESIGNER & DEVELOPER</p><h2>Meet Salah</h2><h3>Web Designer & Digital Solutions Creator based in London, Ontario.</h3><p>I help businesses, entrepreneurs and community organizations turn their ideas, services and expertise into modern, responsive and user-friendly websites.</p><p>My approach brings together design, development, customer experience and practical business thinking. Every project starts with the people the website needs to serve and the action they should be able to take.</p><blockquote>A strong website should represent your organization professionally, make information easy to find and give every visitor a clear next step.</blockquote><a className="button button-dark" href="/contact">Discuss Your Project <ArrowRight/></a></div></section>
+    <section className="section about-section" id="about"><div className="about-portrait professional-profile" aria-label="Salah, web designer and developer in London, Ontario"><span>SB</span><div><small>BASED IN</small><strong>London, Ontario, Canada</strong></div><div><small>FOCUS</small><strong>Web design · Development · Digital solutions</strong></div><div><small>STYLE</small><strong>Professional, responsive, business-focused websites</strong></div></div><div><p className="eyebrow">DESIGNER & DEVELOPER</p><h2>Meet Salah</h2><h3>Web Designer & Digital Solutions Creator based in London, Ontario, Canada.</h3><p>I help businesses, entrepreneurs and community organizations build modern, responsive and professional websites designed to improve their online presence and generate new opportunities.</p><p>My approach brings together design, development, customer experience and practical business thinking. Every project starts with the people the website needs to serve and the action they should be able to take.</p><blockquote>A strong website should represent your organization professionally, make information easy to find and give every visitor a clear next step.</blockquote><a className="button button-dark" href="/contact">Discuss Your Project <ArrowRight/></a></div></section>
 
-    <section className="section stories-section"><SectionHead eyebrow="CLIENT STORIES" title="Real Proof Will Live Here." copy="We don’t publish fictional reviews or invented results. Genuine client stories and measurable outcomes will be added as they become available."/><div className="story-grid">{[1,2,3].map(i=><article key={i}><Quote/><h3>Client story coming soon.</h3><p>Reserved for a verified client experience.</p></article>)}</div></section>
+    <section className="section social-section" id="social"><SectionHead eyebrow="PROFESSIONAL PRESENCE" title="Connect With Northrise Web Studio." copy="The website and social presence now use the same London, Ontario positioning and professional brand direction."/><div className="social-grid">{socialLinks.map(({label,href,Icon,status})=>href ? <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={`Open ${label}`}><Icon/><strong>{label}</strong><span>{status}</span><ArrowRight/></a> : <div className="social-card-muted" key={label}><Icon/><strong>{label}</strong><span>{status}</span></div>)}</div></section>
+
+    <section className="section stories-section"><SectionHead eyebrow="TRUSTED PROCESS" title="Clear Work. Honest Proof." copy="Northrise Web Studio does not publish fictional client reviews or invented business results. Verified client stories can be added later when they are approved for public use."/><div className="story-grid">{[['No fake testimonials','Only approved client proof belongs here.'],['Demo work is labeled','Portfolio concepts are clearly marked as fictional demos.'],['Real expectations','Pricing, domain costs and third-party services are explained before work starts.']].map(([title,copy])=><article key={title}><Quote/><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
 
     <section className="section faq-section" id="faq"><SectionHead eyebrow="QUESTIONS, ANSWERED" title="A Clear Process Starts With Clear Answers."/><Accordion className="faq-list" defaultValue={['q0']}>{faqs.map(([q,a],i)=><AccordionItem value={`q${i}`} key={q}><AccordionTrigger>{q}</AccordionTrigger><AccordionContent><p>{a}</p></AccordionContent></AccordionItem>)}</Accordion></section>
 

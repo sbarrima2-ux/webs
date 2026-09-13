@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     default: 'Northrise Web Studio | Web Design London, Ontario',
     template: '%s | Northrise Web Studio',
   },
-  description: 'Professional websites for businesses ready to look better, reach more customers and grow online.',
+  description: 'Web designer and developer in London, Ontario creating modern, responsive websites for local businesses and community organizations.',
   alternates: { canonical: '/', languages: { 'en-CA':'/', 'fr-CA':'/fr' } },
   openGraph: {
     title: 'Websites Built to Get You Found, Trusted and Chosen.',
